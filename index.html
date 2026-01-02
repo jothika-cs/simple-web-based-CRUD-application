@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration CRUD - Lavender Theme</title>
+<style>
+/* === Body & Fonts === */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #ece7f8;
+    margin: 0;
+    padding: 20px;
+}
+h1 {
+    text-align: center;
+    color: #5a2a83;
+    margin-bottom: 20px;
+}
+
+/* === Container === */
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: #f9f5fc;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(90, 42, 131, 0.1);
+}
+#output {
+    background: #ede7f6;
+    border-left: 4px solid #7e57c2;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    color: #5a2a83;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+/* === Labels & Inputs === */
+label {
+    display: block;
+    margin: 8px 0 4px;
+    font-weight: 500;
+    color: #5a2a83;
+}
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d3c6e0;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+input:focus, select:focus {
+    border-color: #7e57c2;
+    box-shadow: 0 0 5px rgba(126,87,194,0.2);
+}
+
+/* === Gender Radio === */
+.gender-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.gender-group label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+    border: 1px solid #d3c6e0;
+    border-radius: 6px;
+    background: white;
+    flex: 1;
+}
+
+/* === Buttons === */
+button {
+    padding: 14px;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+#addBtn {
+    background: linear-gradient(90deg,#8e7cc3,#7e57c2);
+    flex:1;
+}
+#addBtn:hover {
+    background: #5a2a83;
+}
+#resetBtn {
+    background: #aaa;
+    flex:1;
+}
+#resetBtn:hover {
+    background: #888;
+}
+
+/* === Table === */
+.table-section {
+    margin-top: 30px;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(126,87,194,0.1);
+}
+th {
+    background: #7e57c2;
+    color: white;
+    padding: 12px 8px;
+    text-align: center;
+    font-weight: 600;
+}
+td {
+    padding: 12px 8px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    word-break: break-word;
+}
+tr:nth-child(even) {background: #f8f5ff;}
+tr:hover {background: #e8e0f0;}
+.action-btn {
+    padding: 6px 12px;
+    margin: 2px;
+    font-size: 13px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+}
+.edit-btn {background: #7e57c2;}
+.delete-btn {background: #e74c3c;}
+
+/* === Gender badges === */
+.gender-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 500;
+    font-size: 13px;
+    display: inline-block;
+}
+.gender-male { background: #4e73df; }
+.gender-female { background: #e83e8c; }
+.gender-other { background: #6c757d; }
+
+/* === Responsive === */
+@media(max-width:600px){
+    .container{padding:15px;margin:10px;}
+    .gender-group{flex-direction:column;}
+    .buttons-container {flex-direction: column; gap: 10px;}
+}
+</style>
+</head>
+<body>
+<h1>Registration </h1>
+
+<div class="container">
+    <div id="output">Add your details...</div>
+
+    <label>First Name<input type="text" id="firstName"></label>
+    <label>Email<input type="email" id="email"></label>
+    <label>Mobile<input type="tel" id="mobile" pattern="[0-9]{10}" placeholder="10 digits"></label>
+    <label>Date of Birth<input type="date" id="dob"></label>
+    <label>Gender
+        <div class="gender-group">
+            <label><input type="radio" name="gender" value="Male">Male</label>
+            <label><input type="radio" name="gender" value="Female">Female</label>
+            <label><input type="radio" name="gender" value="Other">Other</label>
+        </div>
+    </label>
+    <label>Job Title
+        <select id="jobTitle">
+            <option value="">Select...</option>
+            <option>Developer</option>
+            <option>Designer</option>
+            <option>Manager</option>
+            <option>Intern</option>
+        </select>
+    </label>
+    <label>Approved Date<input type="date" id="currentDate" readonly></label>
+
+    <!-- Add + Reset buttons -->
+    <div class="buttons-container" style="display:flex; gap:10px; margin-top:10px;">
+        <button id="addBtn">Add User</button>
+        <button id="resetBtn">Reset</button>
+    </div>
+</div>
+
+<!-- Table Section -->
+<div class="table-section">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Name</th><th>Email</th><th>Mobile</th>
+                <th>DOB</th><th>Gender</th><th>Job</th><th>Date</th><th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+</div>
+
+<script>
+let users = [], editId = null;
+const output = document.getElementById('output'),
+      addBtn = document.getElementById('addBtn'),
+      resetBtn = document.getElementById('resetBtn'),
+      tbody = document.getElementById('tableBody');
+
+// Today's date
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('currentDate').value = today;
+
+// Get selected gender
+function getGender() {
+    for (let g of document.getElementsByName('gender')) if (g.checked) return g.value;
+    return '';
+}
+
+// Render table
+function render() {
+    tbody.innerHTML = '';
+    users.forEach((u, i) => {
+        tbody.innerHTML += `
+        <tr>
+            <td>${i+1}</td>
+            <td>${u.firstName}</td>
+            <td>${u.email}</td>
+            <td>${u.mobile}</td>
+            <td>${u.dob}</td>
+            <td><span class="gender-badge gender-${u.gender.toLowerCase()}">${u.gender}</span></td>
+            <td>${u.jobTitle}</td>
+            <td>${u.approvedDate}</td>
+            <td>
+                <button class="action-btn edit-btn" onclick="edit(${i})">Edit</button>
+                <button class="action-btn delete-btn" onclick="del(${i})">Delete</button>
+            </td>
+        </tr>`;
+    });
+}
+
+// Add / Update user
+addBtn.onclick = () => {
+    const fn = document.getElementById('firstName').value.trim(),
+          em = document.getElementById('email').value.trim(),
+          mob = document.getElementById('mobile').value.trim(),
+          dob = document.getElementById('dob').value,
+          g = getGender(),
+          job = document.getElementById('jobTitle').value;
+
+    if (!fn || !em || !mob || !dob || !g || !job) {
+        output.textContent = 'Fill all fields!';
+        output.style.color = 'red';
+        return;
+    }
+
+    if (editId === null) {
+        users.push({
+            firstName: fn,
+            email: em,
+            mobile: mob,
+            dob,
+            gender: g,
+            jobTitle: job,
+            approvedDate: today
+        });
+        output.textContent = 'Added Successfully!';
+        output.style.color = '#5a2a83';
+    } else {
+        users[editId].firstName = fn;
+        users[editId].email = em;
+        users[editId].mobile = mob;
+        users[editId].dob = dob;
+        users[editId].gender = g;
+        users[editId].jobTitle = job;
+        output.textContent = 'Updated Successfully!';
+        output.style.color = '#5a2a83';
+        editId = null;
+        addBtn.textContent = 'Add User';
+    }
+
+    resetForm();
+    render();
+    localStorage.users = JSON.stringify(users);
+};
+
+// Edit user
+window.edit = i => {
+    const u = users[i];
+    document.getElementById('firstName').value = u.firstName;
+    document.getElementById('email').value = u.email;
+    document.getElementById('mobile').value = u.mobile;
+    document.getElementById('dob').value = u.dob;
+    document.getElementById('jobTitle').value = u.jobTitle;
+    for (let g of document.getElementsByName('gender')) g.checked = g.value === u.gender;
+    document.getElementById('currentDate').value = u.approvedDate;
+    addBtn.textContent = 'Update User';
+    editId = i;
+};
+
+// Delete user
+window.del = i => {
+    if (confirm('Are you sure you want to delete?')) {
+        users.splice(i, 1);
+        render();
+        localStorage.users = JSON.stringify(users);
+        output.textContent = 'Deleted Successfully!';
+        output.style.color = '#5a2a83';
+    }
+};
+
+// Reset form function
+function resetForm() {
+    document.getElementById('firstName').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('mobile').value = '';
+    document.getElementById('dob').value = '';
+    document.getElementById('jobTitle').value = '';
+    Array.from(document.getElementsByName('gender')).forEach(g => g.checked = false);
+    document.getElementById('currentDate').value = today;
+    addBtn.textContent = 'Add User';
+    editId = null;
+}
+
+// Reset button click
+resetBtn.onclick = () => {
+    resetForm();
+    output.textContent = 'Form Reset!';
+    output.style.color = '#5a2a83';
+};
+
+// Load from localStorage
+if (localStorage.users) {
+    users = JSON.parse(localStorage.users);
+    render();
+}
+</script>
+</body>
+</html>
